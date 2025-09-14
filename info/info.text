@@ -1,0 +1,92 @@
+1.google text generation API is used for automatic response .
+
+2.Generate text from text-only input -> copy url 
+
+3. generate new key for user and change with $GOOGLE_API_KEY with new key 
+
+
+
+
+
+
+
+
+console.log("jay shree ram..")
+
+ let promInput = document.querySelector(".prom-input");
+ let chatContainer = document.querySelector(".chat-container")
+
+     const API_URL =  "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyA3RqjDDZcf14v_VlM8fp2tKckoX1cNqWM"
+
+     let user = {
+         data:null
+     }
+
+     async function generateResponse(AIChatBot) {
+         let requestOption={
+              method:"POST",
+              headers:{'Content-Type': 'application/json'},
+              body: JSON.stringify({
+                "contents": [{
+                    "parts": [{"text": user.data}]
+                }]
+            })
+            
+
+                 try{
+
+                    let response = await fetch(API_URL,requestOption);
+                    let data = await response.json();
+                 }catch(error)
+                 {
+                        console.log(error);
+                 }
+         }
+     }
+     function createChateBote (html,classes){
+
+          let div=document.createElement("div");
+          div.innerHTML=html;
+          div.classList.add(classes);
+          return div
+
+     }
+
+     function handelChatResponse (msg){
+      
+        user.data = msg;
+         let html = `
+
+            <img src="img/userImage.png" width="80rem" id="userImage">
+            <div class="user-chat-area">${user.data}</div>
+         `;
+
+         let userChatBot = createChateBote(html,"chat-user-box");
+         chatContainer.appendChild(userChatBot);
+
+         setTimeout(()=>{
+
+            let html = `
+            
+
+            <img src="img/AI_maga.jpg" width="80rem" id="AIImage">
+            <div class="AI-chat-area">  </div>
+        
+            `
+            let AIChatBot = createChateBote(html,"chatbot-box")
+            chatContainer.appendChild(AIChatBot);
+         },700)
+
+         generateResponse(AIChatBot)
+     }
+
+
+
+ promInput.addEventListener("keypress",(e)=>{
+
+         if(e.key == "Enter")
+         {
+            handelChatResponse(promInput.value);
+            promInput.value="";
+         }
+ })
